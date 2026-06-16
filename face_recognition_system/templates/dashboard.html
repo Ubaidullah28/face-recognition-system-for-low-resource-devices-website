@@ -1,0 +1,38 @@
+{% extends 'base.html' %}
+
+{% block content %}
+
+<h2>System Dashboard</h2>
+
+<div class="row">
+
+<div class="col-md-4">
+<div class="card">
+<div class="card-body">
+<h5>Total Registered</h5>
+<h2>{{ people }}</h2>
+</div>
+</div>
+</div>
+
+<div class="col-md-4">
+<div class="card">
+<div class="card-body">
+<h5>Attendance</h5>
+<h2>{{ attendance }}</h2>
+</div>
+</div>
+</div>
+
+<div class="col-md-4">
+<div class="card">
+<div class="card-body">
+<h5>Unknown Faces</h5>
+<h2>{{ unknown }}</h2>
+</div>
+</div>
+</div>
+
+</div>
+
+{% endblock %}

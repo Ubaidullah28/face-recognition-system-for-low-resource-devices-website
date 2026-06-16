@@ -1,0 +1,23 @@
+{% extends 'base.html' %}
+
+{% block content %}
+
+<h2>Unknown / Trespassers</h2>
+
+<div class="row">
+
+{% for u in unknown %}
+
+<div class="col-md-3">
+
+<img src="{{ u.image.url }}" class="img-fluid">
+
+<p>{{ u.detected_at }}</p>
+
+</div>
+
+{% endfor %}
+
+</div>
+
+{% endblock %}

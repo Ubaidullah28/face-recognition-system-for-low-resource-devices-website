@@ -1,0 +1,43 @@
+
+<!-- live_tracking_simple.html -->
+
+{% extends 'base.html' %}
+
+{% block content %}
+
+<div style="padding:20px;text-align:center;">
+
+    <h2>Live Face Tracking</h2>
+
+    <div style="display:inline-block;border:3px solid #222;border-radius:8px;overflow:hidden;">
+        <img src="/video" width="640" height="480">
+    </div>
+
+    <div style="margin-top:15px;">
+        <span id="status">System Running...</span>
+    </div>
+
+</div>
+
+<script>
+function pollAlert(){
+    fetch("/alert")
+    .then(r=>r.json())
+    .then(d=>{
+        if(d.message){
+            alert(d.message);
+        }
+    })
+    .catch(()=>{});
+}
+
+setInterval(pollAlert, 1000);
+
+
+window.addEventListener("beforeunload", ()=>{
+   fetch('/stop-camera');
+});
+</script>
+
+{% endblock %}
+
