@@ -1,0 +1,59 @@
+/* Unknown Faces Grid */
+.unknown-grid {
+	display: grid;
+	grid-template-columns: repeat(auto-fill, minmax(200px, 1fr));
+	gap: 1rem;
+	align-items: start;
+}
+
+.unknown-card {
+	background: #fff;
+	border: 1px solid #e9ecef;
+	border-radius: 8px;
+	padding: 8px;
+	box-shadow: 0 1px 3px rgba(0,0,0,0.04);
+	display: flex;
+	flex-direction: column;
+	gap: 8px;
+}
+
+.unknown-card .thumb {
+	width: 100%;
+	height: 200px;
+	overflow: hidden;
+	display: flex;
+	align-items: center;
+	justify-content: center;
+}
+
+.unknown-card .thumb img {
+	width: 100%;
+	height: 100%;
+	object-fit: cover;
+	display: block;
+	border-radius: 6px;
+}
+
+.unknown-card .meta {
+	font-size: 0.95rem;
+	color: #333;
+}
+
+@media (max-width: 576px) {
+	.unknown-card .thumb { height: 140px; }
+}
+
+/* Small helper to ensure images don't overflow */
+img { max-width: 100%; }
+
+/* Delete button styling */
+.unknown-card .delete-unknown {
+	width: 100%;
+	padding: 6px 8px;
+	font-size: 0.85rem;
+	margin-top: 4px;
+}
+
+.unknown-card .delete-unknown:hover {
+	opacity: 0.9;
+}

@@ -316,6 +316,22 @@ def unknown_faces(request):
 
 
 @login_required(login_url='/login/')
+def delete_unknown_face(request, id):
+    """Delete an unknown face by ID"""
+    if request.method != 'POST':
+        return JsonResponse({'status': 'error', 'message': 'POST required'})
+    
+    try:
+        unknown = UnknownFace.objects.get(id=id)
+        unknown.delete()
+        return JsonResponse({'status': 'success', 'message': 'Unknown face deleted successfully'})
+    except UnknownFace.DoesNotExist:
+        return JsonResponse({'status': 'error', 'message': 'Unknown face not found'})
+    except Exception as e:
+        return JsonResponse({'status': 'error', 'message': str(e)})
+
+
+@login_required(login_url='/login/')
 def phone_camera_stream(request):
     """🔥 NEW: Phone camera streaming page"""
     return render(request,"phone_camera_stream.html")

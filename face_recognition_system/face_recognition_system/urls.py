@@ -19,6 +19,8 @@ from django.urls import path, include
 from core import views
 
 from recognition.views import video_feed
+from django.conf import settings
+from django.conf.urls.static import static
 
 urlpatterns = [
     path('admin/', admin.site.urls),
@@ -31,8 +33,12 @@ urlpatterns = [
     path('api/register/', views.register_api, name='register_api'),
     path('attendance/', views.attendance_page, name='attendance_page'),
     path('unknown/', views.unknown_faces, name='unknown_faces'),
+    path('delete_unknown/<int:id>/', views.delete_unknown_face, name='delete_unknown_face'),
     path('video/', video_feed, name='video_feed'),
     path('live/', views.live_tracking_simple, name='live_tracking_simple'),  # 🔥 PRIMARY: Laptop + Phone Camera
     path('phone-camera/', views.phone_camera_stream, name='phone_camera_stream'),  # 🔥 Phone camera streaming page
     path('', include('recognition.urls')),
 ]
+
+if settings.DEBUG:
+    urlpatterns += static(settings.MEDIA_URL, document_root=settings.MEDIA_ROOT)
